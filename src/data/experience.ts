@@ -38,7 +38,7 @@ export const experienceData: ExperienceItem[] = [
     organisation: 'CloudThat Technologies Pvt. Ltd.',
     category: 'Skill-Based Training',
     location: 'Remote',
-    mode: 'Remote — Skill-Based Summer Training',
+    mode: 'Skill-Based Summer Training',
     durationSummary: '3 July 2026 – 18 July 2026 (70 hours)',
     roles: [
       {

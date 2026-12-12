@@ -36,21 +36,22 @@ export default function ExperienceSection() {
                 </span>
 
                 <div className="rounded-lg border border-border bg-card p-6">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <Badge variant="secondary" className="mb-2 rounded-sm font-mono text-[11px]">
-                        {item.category}
-                      </Badge>
-                      <h3 className="font-headline text-lg font-bold text-foreground sm:text-xl">
-                        {item.organisation}
-                      </h3>
-                    </div>
-                    <div className="text-left font-mono text-xs text-muted-foreground sm:text-right">
-                      <p className="font-medium text-foreground">{item.durationSummary}</p>
-                      <p>
-                        {item.location} · {item.mode}
-                      </p>
-                    </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
+                    <Badge variant="secondary" className="rounded-sm font-mono text-[11px]">
+                      {item.category}
+                    </Badge>
+                    <span className="font-mono text-xs font-medium text-foreground">
+                      {item.durationSummary}
+                    </span>
+                  </div>
+
+                  <div className="mt-3">
+                    <h3 className="font-headline text-lg font-bold text-foreground sm:text-xl">
+                      {item.organisation}
+                    </h3>
+                    <p className="mt-1 font-mono text-xs text-muted-foreground">
+                      {item.location} · {item.mode}
+                    </p>
                   </div>
 
                   {/* Role progression */}
