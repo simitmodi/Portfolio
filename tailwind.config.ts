@@ -1,5 +1,4 @@
-
-import type {Config} from 'tailwindcss';
+import type { Config } from 'tailwindcss';
 
 export default {
   darkMode: ['class'],
@@ -12,66 +11,45 @@ export default {
     container: {
       center: true,
       padding: {
-        DEFAULT: '1rem', // Padding for mobile
-        sm: '1.5rem',    // Padding for small screens and up
-        md: '2rem',      // Padding for medium screens and up
+        DEFAULT: '1rem',
+        sm: '1.5rem',
+        lg: '2rem',
       },
       screens: {
-        "2xl": "1400px",
+        '2xl': '1280px',
       },
     },
     extend: {
-      typography: (theme: (arg0: string) => any) => ({
+      typography: (theme: (arg0: string) => string) => ({
         DEFAULT: {
           css: {
-            '--tw-prose-body': theme('colors.foreground / 80%'),
-            '--tw-prose-headings': theme('colors.primary'),
-            '--tw-prose-lead': theme('colors.foreground / 90%'),
-            '--tw-prose-links': theme('colors.primary'),
-            '--tw-prose-bold': theme('colors.foreground'),
-            '--tw-prose-counters': theme('colors.muted.foreground'),
-            '--tw-prose-bullets': theme('colors.muted.foreground'),
-            '--tw-prose-hr': theme('colors.border'),
-            '--tw-prose-quotes': theme('colors.accent'),
-            '--tw-prose-quote-borders': theme('colors.border'),
-            '--tw-prose-captions': theme('colors.muted.foreground'),
-            '--tw-prose-code': theme('colors.accent'),
-            '--tw-prose-pre-code': theme('colors.foreground'),
-            '--tw-prose-pre-bg': theme('colors.muted'),
-            '--tw-prose-th-borders': theme('colors.border'),
-            '--tw-prose-td-borders': theme('colors.border'),
-            '--tw-prose-invert-body': theme('colors.foreground / 80%'),
-            '--tw-prose-invert-headings': theme('colors.primary'),
-            '--tw-prose-invert-lead': theme('colors.foreground / 90%'),
-            '--tw-prose-invert-links': theme('colors.primary'),
-            '--tw-prose-invert-bold': theme('colors.foreground'),
-            '--tw-prose-invert-counters': theme('colors.muted.foreground'),
-            '--tw-prose-invert-bullets': theme('colors.muted.foreground'),
-            '--tw-prose-invert-hr': theme('colors.border'),
-            '--tw-prose-invert-quotes': theme('colors.accent'),
-            '--tw-prose-invert-quote-borders': theme('colors.border'),
-            '--tw-prose-invert-captions': theme('colors.muted.foreground'),
-            '--tw-prose-invert-code': theme('colors.accent'),
-            '--tw-prose-invert-pre-code': theme('colors.foreground'),
-            '--tw-prose-invert-pre-bg': theme('colors.secondary'),
-            '--tw-prose-invert-th-borders': theme('colors.border'),
-            '--tw-prose-invert-td-borders': theme('colors.border'),
-             h1: {
-              fontSize: theme('fontSize.3xl'),
-            },
-            h2: {
-              fontSize: theme('fontSize.2xl'),
-            },
-            h3: {
-              fontSize: theme('fontSize.xl'),
-            },
+            '--tw-prose-body': 'hsl(var(--foreground) / 0.88)',
+            '--tw-prose-headings': 'hsl(var(--foreground))',
+            '--tw-prose-lead': 'hsl(var(--foreground) / 0.9)',
+            '--tw-prose-links': 'hsl(var(--primary))',
+            '--tw-prose-bold': 'hsl(var(--foreground))',
+            '--tw-prose-counters': 'hsl(var(--muted-foreground))',
+            '--tw-prose-bullets': 'hsl(var(--muted-foreground))',
+            '--tw-prose-hr': 'hsl(var(--border))',
+            '--tw-prose-quotes': 'hsl(var(--foreground))',
+            '--tw-prose-quote-borders': 'hsl(var(--primary))',
+            '--tw-prose-captions': 'hsl(var(--muted-foreground))',
+            '--tw-prose-code': 'hsl(var(--primary))',
+            '--tw-prose-pre-code': 'hsl(var(--foreground))',
+            '--tw-prose-pre-bg': 'hsl(var(--muted))',
+            '--tw-prose-th-borders': 'hsl(var(--border))',
+            '--tw-prose-td-borders': 'hsl(var(--border))',
+            h1: { fontSize: theme('fontSize.3xl') },
+            h2: { fontSize: theme('fontSize.2xl') },
+            h3: { fontSize: theme('fontSize.xl') },
           },
         },
       }),
       fontFamily: {
-        headline: ['"Roboto Mono"', 'monospace'],
-        body: ['"Roboto Mono"', 'monospace'],
-        code: ['monospace', 'monospace'],
+        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        body: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        headline: ['var(--font-roboto-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        mono: ['var(--font-roboto-mono)', 'var(--font-geist-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -130,55 +108,29 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
-      boxShadow: {
-        'ultimate': '0 30px 60px -15px hsl(var(--primary) / 0.25), 0 0 20px -5px hsl(var(--primary) / 0.1)',
-      },
       keyframes: {
         'accordion-down': {
-          from: {
-            height: '0',
-          },
-          to: {
-            height: 'var(--radix-accordion-content-height)',
-          },
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' },
         },
         'accordion-up': {
-          from: {
-            height: 'var(--radix-accordion-content-height)',
-          },
-          to: {
-            height: '0',
-          },
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' },
         },
         'fade-in': {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        'slide-in-left': {
-          '0%': { opacity: '0', transform: 'translateX(-30px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        'slide-in-right': {
-          '0%': { opacity: '0', transform: 'translateX(30px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
         },
         'switch-on-pulse': {
           '0%, 100%': { boxShadow: '0 0 0 0px hsl(var(--primary) / 0)' },
-          '50%': { boxShadow: '0 0 0 4px hsl(var(--primary) / 0.3)' },
+          '50%': { boxShadow: '0 0 0 4px hsl(var(--primary) / 0.25)' },
         },
-        'blink': { 
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0' },
-        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'fade-in': 'fade-in 0.7s ease-out forwards',
-        'slide-in-left': 'slide-in-left 0.7s ease-out forwards',
-        'slide-in-right': 'slide-in-right 0.7s ease-out forwards',
-        'switch-on-pulse': 'switch-on-pulse 0.6s ease-out 1',
-        'blink': 'blink 1s step-end infinite',
+        'fade-in': 'fade-in 0.35s ease-out forwards',
+        'switch-on-pulse': 'switch-on-pulse 0.5s ease-out 1',
       },
     },
   },

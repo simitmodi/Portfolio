@@ -1,47 +1,42 @@
-
+import { Code, Cpu, Database, GraduationCap, Palette, Trophy, Users } from 'lucide-react';
 import type { Skill } from '@/types';
-import { Code, Palette, Database, Cpu, GraduationCap, Trophy, Users } from 'lucide-react'; // Added icons
+import { personalConfig } from './personal';
+import { educationData } from './education';
+import { achievementsData } from './achievements';
 
+// Backwards-compatible config wrapper for any legacy imports (e.g. NavigationBar)
 export const portfolioConfig = {
-  name: "Simit Modi",
-  jobTitle: "Computer Engineering Student",
-  tagline: "Passionate Computer Engineering student dedicated to crafting efficient, user-centric applications. Ready to leverage skills in Java and DSA to innovate and solve real-world problems.",
-  bio: "A Computer Engineering student with foundational knowledge in Java, Data Structures & Algorithms (DSA), Database Management Systems (DBMS), HTML, CSS, and C. I am passionate about building efficient and user-friendly applications and eager to apply my developing skills to real-world projects.",
-  contact: {
-    email: "simitbmodi@gmail.com",
-    linkedin: "https://www.linkedin.com/in/simitmodi/",
-    github: "https://github.com/simitmodi",
-    instagram: "https://www.instagram.com/simit.io/",
-  },
+  name: personalConfig.name,
+  jobTitle: personalConfig.role,
+  tagline: personalConfig.tagline,
+  bio: personalConfig.about.paragraphs[0],
+  contact: personalConfig.contact,
   skills: [
-    { name: "Java", icon: Code },
-    { name: "Data Structures & Algorithms", icon: Code },
-    { name: "DBMS", icon: Database },
-    { name: "HTML", icon: Code },
-    { name: "CSS", icon: Palette },
-    { name: "C Programming", icon: Cpu },
+    { name: 'Java', icon: Code },
+    { name: 'Python', icon: Code },
+    { name: 'Cybersecurity', icon: Database },
+    { name: 'AI Workflows', icon: Cpu },
+    { name: 'FastAPI / Backend', icon: Code },
+    { name: 'TypeScript', icon: Palette },
   ] as Skill[],
   academics: {
-    degree: "Bachelor of Engineering (B.E.) in Computer Engineering",
-    institution: "SAL Institute of Technology and Engineering Research",
-    duration: "2023 - 2027 (Expected)",
+    degree: `${educationData.degree} in ${educationData.major} (Minor in Cybersecurity)`,
+    institution: educationData.institution,
+    duration: educationData.duration,
     icon: GraduationCap,
   },
-  achievements: [
-    {
-      title: "6th Place - Smart India Hackathon 2024",
-      description: "Achieved 6th position nationwide in the Smart India Hackathon 2024 by developing a solution for optimizing fertilizer usage on Indian farms based on farm field data and weather data.",
-      icon: Trophy,
-    }
-    // Add more achievements if needed
-  ],
+  achievements: achievementsData.map((a) => ({
+    title: a.title,
+    description: a.description,
+    icon: Trophy,
+  })),
   extracurricular: [
     {
-      role: "Public Relations (PR) Head",
-      organization: "ISTE (Indian Society for Technical Education) Student Chapter",
-      description: "Managed and executed PR strategies, enhancing the chapter's visibility and engagement.",
+      role: 'Public Relations Head',
+      organization: 'ISTE (Indian Society for Technical Education) Student Chapter',
+      description:
+        'Leading chapter communications, technical event operations, and the InGress QR entry system.',
       icon: Users,
-    }
-    // Add more extra-curricular activities if needed
+    },
   ],
 };

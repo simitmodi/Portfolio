@@ -1,48 +1,84 @@
-# Simit Modi — Portfolio
+# Simit Modi — Software Engineering Portfolio
 
-Welcome to my official online portfolio!  
-Explore my projects, skills, and journey as a Computer Engineering student passionate about tech and real-world solutions.
-
-🔗 **Live Site:** [simitmodi.github.io/Portfolio](https://simitmodi.github.io/Portfolio)
+Personal software engineering portfolio for **Simit Modi** (B.E. Computer Engineering with Minor in Cybersecurity, Gujarat Technological University — Class of 2027), live at **[www.simitmodi.dev](https://www.simitmodi.dev)**.
 
 ---
 
-## ✨ About
+## Focus & Positioning
 
-This portfolio site introduces me—**Simit Modi** (GTU, Class of 2027)—as a tech enthusiast, coder, and builder.  
-It brings together project highlights, skills, leadership roles (including ISTE PR Head), and aspirations in software, data, and tech strategy.
-
----
-
-## 🚀 Features
-
-- Responsive landing page with a friendly bio and modern navigation
-- Projects gallery showcasing LearningJava, Bank-Link Integrated Services, Traversified, and more
-- Experience & roles: student leadership and project involvement
-- Skills section: Java, Python, web development, DSA, analytics, and tech tools
-- Contact & socials: ways to connect—email, GitHub, etc.
-- **Stunning modern UI inspired by Apple’s latest Liquid Glass design**:  
-  This site uses a **translucent, glass-like interface** with dynamic, fluid effects, reflecting Apple's new Liquid Glass visual language, as seen in iOS 26, iPadOS 26, and macOS Tahoe. Panels and UI elements feature subtle refraction, real-time adaptability, and smooth morphing animations for a premium, next-generation look and feel.[1][4][5]
+- **Primary Focus**: Artificial Intelligence & Workflow Automation, Desktop & Systems Engineering, Cybersecurity
+- **Secondary Focus**: Backend Engineering, Computer Networks, Databases, Cloud Fundamentals, Data Science
+- **Supporting Capabilities**: Web interfaces, administrative dashboards, and data visualization built with TypeScript, React, and Next.js
 
 ---
 
-## 🛠️ Tech Stack
+## Architecture & Tech Stack
 
-- Next.js (React framework), TypeScript
-- Tailwind CSS for styling
-- Apple-style Liquid Glass effects (translucency, depth, morphing interactions)
-- Deployed on GitHub Pages
-
----
-
-## 👤 Author
-
-**Simit Modi**  
-Computer Engineering student, GTU (2027)  
-Ahmedabad, Gujarat  
-- GitHub: [@simitmodi](https://github.com/simitmodi)  
-- Portfolio: [simitmodi.github.io/Portfolio](https://simitmodi.github.io/Portfolio)
+- **Framework**: Next.js 15 (App Router, Server Components, ISR)
+- **Language**: TypeScript (strict mode)
+- **Styling & UI**: Tailwind CSS 3, shadcn/ui (Radix UI primitives), Lucide icons
+- **Typography**: `Roboto Mono` (branding & metadata) + `Geist` / `Geist Mono` via `next/font/google`
+- **Backend & CMS**: Firebase Authentication & Cloud Firestore (blog publishing, contact submissions, `/admin` dashboard, `/inbox`)
+- **AI Tooling**: Google Genkit (`src/ai/`)
+- **Live Integrations**:
+  - Server-cached GitHub REST API (`src/lib/github.ts`, 12-hour revalidation with resilient fallback)
+  - Client-isolated Ahmedabad live clock (`Asia/Kolkata`) and Open-Meteo weather widget (`src/components/shared/LiveClock.tsx`)
+- **Hosting**: Firebase App Hosting (`apphosting.yaml`)
 
 ---
 
-*Thank you for visiting my portfolio and exploring my journey in tech!*
+## Project Structure
+
+```text
+src/
+  app/
+    page.tsx                 # 13-section homepage (Server Component + cached GitHub summary)
+    layout.tsx               # Fonts, theme init, SEO metadata & JSON-LD
+    projects/page.tsx        # Searchable, filterable project archive + Engineering Foundations
+    projects/[slug]/page.tsx # Dynamic engineering case studies + SVG architecture diagrams
+    blog/page.tsx            # Writing index (Firestore-backed)
+    blog/[slug]/page.tsx     # Article reader with reading time & sanitized HTML
+    login/, admin/, inbox/   # Firebase Auth-protected CMS & contact inbox
+    sitemap.ts, robots.ts    # Dynamic sitemap and crawl rules
+  components/
+    sections/                # Modular homepage sections
+    projects/                # ProjectCard, ProjectFilters, ProjectArchitectureDiagram
+    shared/                  # Navigation, LiveClock, ThemeSwitcher, PortfolioShell
+    forms/                   # Zod-validated ContactForm with honeypot guard
+    ui/                      # shadcn/ui components
+  data/
+    personal.ts              # Identity, bio, résumé links, availability toggle
+    engineeringFocus.ts      # Primary focus panels
+    projectsData.ts          # Verified project catalogue & Engineering Foundations
+    experience.ts            # ISTE leadership & CloudThat skill-based summer training
+    skills.ts                # Discipline-grouped skill matrix + project mapping
+    education.ts             # B.E. Computer Engineering & Cybersecurity Minor
+    exploring.ts             # Active exploration & areas of interest
+    achievements.ts          # Verified awards & hackathon participation
+    blogIdeas.ts             # Unpublished article concepts
+```
+
+---
+
+## Local Development
+
+```bash
+npm install
+npm run typecheck
+npm run lint
+npm run build
+npm run dev
+```
+
+Optional environment variables:
+- `GITHUB_TOKEN`: Server-side token to raise GitHub REST API rate limits for `src/lib/github.ts` (never exposed to client bundles).
+- `GOOGLE_GENAI_API_KEY`: For local Genkit AI flows (`npm run genkit:dev`).
+
+---
+
+## Author
+
+- **Simit Modi** — Ahmedabad, Gujarat, India
+- **Website**: [simitmodi.dev](https://www.simitmodi.dev)
+- **GitHub**: [@simitmodi](https://github.com/simitmodi)
+- **LinkedIn**: [linkedin.com/in/simitmodi](https://www.linkedin.com/in/simitmodi/)

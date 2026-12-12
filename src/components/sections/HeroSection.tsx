@@ -1,77 +1,142 @@
-
-'use client';
 import Link from 'next/link';
+import { ArrowRight, Download, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { portfolioConfig } from '@/data/portfolioConfig';
-import { ArrowDown, Download } from 'lucide-react';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { cn } from '@/lib/utils';
 import AnimatedName from '@/components/shared/AnimatedName';
+import { AhmedabadTelemetryStrip } from '@/components/shared/LiveClock';
+import { personalConfig } from '@/data/personal';
 
-const HeroSection = () => {
-  const [jobTitleRef, isJobTitleInView] = useScrollAnimation<HTMLParagraphElement>({ triggerOnce: false, threshold: 0.2 });
-  const [taglineRef, isTaglineInView] = useScrollAnimation<HTMLParagraphElement>({ triggerOnce: false, threshold: 0.2, rootMargin: '-50px 0px 0px 0px' });
-  const [buttonsRef, isButtonsInView] = useScrollAnimation<HTMLDivElement>({ triggerOnce: false, threshold: 0.2 });
-
-
+export default function HeroSection() {
   return (
-    <section id="hero" className="bg-background">
-      <div className="container mx-auto text-center">
-        <div className="max-w-3xl mx-auto">
-          <h1
-            className={cn(
-              "text-4xl sm:text-5xl md:text-6xl font-headline font-bold text-primary mb-4 h-20 sm:h-24 md:h-28 flex justify-center items-center" // Set a fixed height and center content
-            )}
-          >
-             <AnimatedName text={portfolioConfig.name} className="w-full h-full"/>
+    <section
+      id="hero"
+      className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center border-b border-border bg-background py-12 sm:py-16 md:min-h-screen md:py-20 scroll-mt-14 md:scroll-mt-0"
+    >
+      <div className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+
+      <div className="container relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* Top bar: availability + live Ahmedabad clock/weather */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+          {personalConfig.availability.enabled ? (
+            <div className="inline-flex max-w-full items-center gap-2 rounded-md border border-primary/30 bg-primary/10 px-3 py-1.5 font-mono text-xs text-primary">
+              <span className="h-2 w-2 flex-shrink-0 rounded-full bg-primary" aria-hidden="true" />
+              <span className="break-words">{personalConfig.availability.status}</span>
+            </div>
+          ) : (
+            <div />
+          )}
+
+          <AhmedabadTelemetryStrip />
+        </div>
+
+        {/* Core Identity */}
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">
+            {personalConfig.role}
+          </p>
+
+          <h1 className="mt-2 font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+            <AnimatedName text={personalConfig.name} />
           </h1>
-          <p
-            ref={jobTitleRef}
-            className={cn(
-              "text-xl md:text-2xl text-foreground/80 mb-6",
-              "opacity-0",
-              isJobTitleInView && "animate-fade-in"
-            )}
-          >
-            {portfolioConfig.jobTitle}
+
+          <p className="mt-3 font-mono text-sm font-medium text-primary sm:text-base">
+            {personalConfig.headlineSubline}
           </p>
-          <p
-            ref={taglineRef}
-            className={cn(
-              "text-md md:text-lg text-foreground/70 mb-8 max-w-2xl mx-auto",
-              "opacity-0",
-              isTaglineInView && "animate-fade-in"
-            )}
-            style={{ animationDelay: isTaglineInView ? '0.2s' : '0s' }}
-          >
-            {portfolioConfig.tagline}
+
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-foreground/85 sm:text-lg">
+            {personalConfig.tagline}
           </p>
-          <div
-            ref={buttonsRef}
-            className={cn(
-              "flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4 justify-center items-center mt-8",
-              "opacity-0",
-              isButtonsInView && "animate-fade-in"
-            )}
-            style={{ animationDelay: isButtonsInView ? '0.4s' : '0s' }}
-          >
-            <Button size="lg" asChild className="w-full max-w-xs sm:w-auto transition-transform duration-200 ease-out hover:-translate-y-0.5">
+
+          {/* Metadata strip */}
+          <dl className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-border/80 py-3 font-mono text-xs text-muted-foreground">
+            <div className="flex items-center gap-1.5">
+              <dt className="sr-only">Location</dt>
+              <dd className="text-foreground">{personalConfig.location.shortLabel}</dd>
+            </div>
+            <span aria-hidden="true" className="text-border">
+              /
+            </span>
+            <div>
+              <dt className="sr-only">Degree</dt>
+              <dd>{personalConfig.academicBadge.degreeShort}</dd>
+            </div>
+            <span aria-hidden="true" className="text-border">
+              /
+            </span>
+            <div>
+              <dt className="sr-only">Graduation</dt>
+              <dd>{personalConfig.academicBadge.classYear}</dd>
+            </div>
+            <span aria-hidden="true" className="text-border">
+              /
+            </span>
+            <div>
+              <dt className="sr-only">Minor</dt>
+              <dd className="font-medium text-primary">{personalConfig.academicBadge.minor}</dd>
+            </div>
+          </dl>
+
+          {/* Primary & Secondary Actions */}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg" className="h-11 px-5">
               <Link href="#projects">
-                View Projects <ArrowDown className="ml-2 h-5 w-5" />
+                Explore My Work
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" asChild className="w-full max-w-xs sm:w-auto transition-transform duration-200 ease-out hover:-translate-y-0.5">
-              <a href="https://1drv.ms/w/c/edcf171ff47652aa/EapSdvQfF88ggO2PCgAAAAABFWPewLA9-Cctwp-2KCuCqQ?e=99wL1N" target="_blank" rel="noopener noreferrer">
-                Download CV <Download className="ml-2 h-5 w-5" />
-              </a>
-            </Button>
+
+            {personalConfig.resume.viewUrl && (
+              <Button asChild size="lg" variant="outline" className="h-11 px-5">
+                <a
+                  href={personalConfig.resume.viewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FileText className="mr-2 h-4 w-4" aria-hidden="true" />
+                  View Résumé
+                </a>
+              </Button>
+            )}
+
+            {personalConfig.resume.downloadPdfPath && (
+              <Button asChild size="lg" variant="outline" className="h-11 px-5">
+                <a href={personalConfig.resume.downloadPdfPath} download>
+                  <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+                  Download Résumé
+                </a>
+              </Button>
+            )}
+          </div>
+
+          {/* Direct Profile Links */}
+          <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+            <a
+              href={personalConfig.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs transition-colors hover:text-primary"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              GitHub
+            </a>
+            <a
+              href={personalConfig.contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs transition-colors hover:text-primary"
+            >
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              LinkedIn
+            </a>
+            <a
+              href={`mailto:${personalConfig.contact.email}`}
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs transition-colors hover:text-primary"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              {personalConfig.contact.email}
+            </a>
           </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
-
-    
+}

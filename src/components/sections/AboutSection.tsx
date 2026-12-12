@@ -1,66 +1,49 @@
-
-'use client';
-import { portfolioConfig } from '@/data/portfolioConfig';
 import SectionTitle from '@/components/shared/SectionTitle';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { cn } from '@/lib/utils';
-import anime from 'animejs';
+import { personalConfig } from '@/data/personal';
 
-const AboutSection = () => {
-  const [cardRef, isCardInView] = useScrollAnimation<HTMLDivElement>({ 
-    triggerOnce: false, 
-    threshold: 0.2,
-    animation: {
-      translateX: [-50, 0],
-      opacity: [0, 1],
-      duration: 1000,
-      easing: 'easeOutExpo'
-    }
-  });
-
+export default function AboutSection() {
   return (
-    <section id="about" className="bg-background">
-      <div className="container mx-auto">
-        <SectionTitle>About Me</SectionTitle>
-        <div
-          ref={cardRef}
-          className={cn(
-            "max-w-3xl mx-auto",
-            "opacity-0"
-          )}
-        >
-          <Card className="shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 ease-out">
-            <CardHeader>
-              <CardTitle className="text-3xl font-headline text-primary">{portfolioConfig.name}</CardTitle>
-              <p className="text-lg text-accent">{portfolioConfig.jobTitle}</p>
-            </CardHeader>
-            <CardContent>
-              <p className="text-foreground/80 mb-6 text-justify leading-relaxed">
-                {portfolioConfig.bio}
+    <section
+      id="about"
+      className="flex min-h-[calc(100svh-3.5rem)] flex-col justify-center border-b border-border bg-background py-16 md:min-h-screen md:py-20 scroll-mt-14 md:scroll-mt-0"
+    >
+      <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <SectionTitle number="08" subtitle="Background, engineering mindset, and personal interests.">
+          About Me
+        </SectionTitle>
+
+        <div className="grid gap-8 lg:grid-cols-3">
+          <div className="space-y-4 rounded-lg border border-border bg-card p-6 sm:p-8 lg:col-span-2">
+            {personalConfig.about.paragraphs.map((paragraph, idx) => (
+              <p
+                key={idx}
+                className="text-sm leading-relaxed text-foreground/85 sm:text-base"
+              >
+                {paragraph}
               </p>
-              <h3 className="text-xl font-semibold font-headline mb-4 text-accent">My Skills</h3>
-              <div className="flex flex-wrap gap-3">
-                {portfolioConfig.skills.map((skill, index) => (
-                  <Badge 
-                    key={index} 
-                    variant="default" 
-                    className="px-4 py-2 text-sm shadow-md hover:bg-primary/90 transform hover:scale-105 transition-all duration-200 ease-out"
-                  >
-                    {skill.icon && <skill.icon className="mr-2 h-4 w-4" />}
-                    {skill.name}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+            ))}
+          </div>
+
+          <aside className="rounded-lg border border-border bg-card p-6">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+              Outside Engineering
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Areas that shape how I think about precision, systems, and design.
+            </p>
+            <ul className="mt-4 divide-y divide-border/70">
+              {personalConfig.about.interests.map((interest) => (
+                <li key={interest.label} className="py-2.5 first:pt-0 last:pb-0">
+                  <span className="block font-mono text-sm font-medium text-foreground">
+                    {interest.label}
+                  </span>
+                  <span className="text-xs text-muted-foreground">{interest.note}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
   );
-};
-
-export default AboutSection;
-
-    
+}

@@ -1,101 +1,181 @@
-
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { portfolioConfig } from '@/data/portfolioConfig';
+import { personalConfig } from '@/data/personal';
 import ThemeSwitcher from '@/components/shared/ThemeSwitcher';
 
-const navItems = [
-  { name: 'Home', href: '#hero', id: 'hero' },
-  { name: 'Projects', href: '#projects', id: 'projects' },
-  { name: 'About', href: '#about', id: 'about' },
-  { name: 'Academics', href: '#academics', id: 'academics' },
-  { name: 'Achievements', href: '#achievements', id: 'achievements' },
-  { name: 'Extra-Curriculars', href: '#extracurriculars', id: 'extracurriculars' },
-  { name: 'Blog', href: '#blog', id: 'blog' },
-  { name: 'Contact', href: '#contact', id: 'contact' },
-];
+export const mainNavItems = [
+  { name: 'Home', href: '/#hero', id: 'hero' },
+  { name: 'Projects', href: '/#projects', id: 'projects' },
+  { name: 'Experience', href: '/#experience', id: 'experience' },
+  { name: 'Skills', href: '/#skills', id: 'skills' },
+  { name: 'Education', href: '/#education', id: 'education' },
+  { name: 'About', href: '/#about', id: 'about' },
+  { name: 'Writing', href: '/#blog', id: 'blog' },
+  { name: 'Contact', href: '/#contact', id: 'contact' },
+] as const;
 
 const SideNavigationBar = () => {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const [activeSection, setActiveSection] = useState<string>('hero');
-  const observer = useRef<IntersectionObserver | null>(null);
+  const observerRef = useRef<IntersectionObserver | null>(null);
 
-  const handleLinkClick = (id: string, event?: React.MouseEvent<HTMLAnchorElement>) => {
-    if (event) event.preventDefault(); 
+  useEffect(() => {
+    if (!isHome) {
+      if (pathname.startsWith('/projects')) setActiveSection('projects');
+      else if (pathname.startsWith('/blog')) setActiveSection('blog');
+      else setActiveSection('');
+      return;
+    }
+
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+    }
+
+    const sectionIds = [
+      'hero',
+      'engineering-focus',
+      'projects',
+      'experience',
+      'skills',
+      'education',
+      'exploring',
+      'github',
+      'about',
+      'achievements',
+      'blog',
+      'contact',
+    ];
+
+    const handleIntersect = (entries: IntersectionObserverEntry[]) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+      if (visible.length > 0) {
+        const id = visible[0].target.id;
+        if (id === 'engineering-focus') setActiveSection('hero');
+        else if (id === 'exploring' || id === 'github' || id === 'achievements') setActiveSection('about');
+        else setActiveSection(id);
+      }
+    };
+
+    observerRef.current = new IntersectionObserver(handleIntersect, {
+      root: null,
+      rootMargin: '-18% 0px -55% 0px',
+      threshold: [0.05, 0.25, 0.5],
+    });
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observerRef.current?.observe(el);
+    });
+
+    return () => observerRef.current?.disconnect();
+  }, [isHome, pathname]);
+
+  const handleAnchorClick = (id: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isHome) return;
     const element = document.getElementById(id);
     if (element) {
+      e.preventDefault();
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActiveSection(id);
     }
   };
 
-  useEffect(() => {
-    // Disconnect previous observer if it exists
-    if (observer.current) {
-      observer.current.disconnect();
-    }
-
-    const handleIntersect = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            // Check if the intersecting element is the one we want to set active
-            // This is a simple check, more complex logic might be needed depending on scroll direction
-            if (entry.intersectionRatio > 0.5) { // 50% of the element is visible
-                setActiveSection(entry.target.id);
-            }
-        }
-      });
-    };
-
-    observer.current = new IntersectionObserver(handleIntersect, {
-      root: null, // Observing relative to the viewport
-      rootMargin: '0px',
-      threshold: [0.1, 0.5, 0.9], // Trigger at different visibility percentages
-    });
-
-    const sections = navItems.map((item) => document.getElementById(item.id)).filter(Boolean);
-    sections.forEach((section) => {
-      if(section) observer.current?.observe(section);
-    });
-
-    return () => {
-      observer.current?.disconnect();
-    };
-  }, []);
-
   return (
-    <aside className="fixed left-0 top-0 h-screen w-48 bg-background/70 backdrop-blur-lg text-foreground p-6 pt-8 hidden md:flex flex-col space-y-6 z-40 shadow-2xl">
-      <Link href="#hero" onClick={(e) => handleLinkClick('hero', e)} className="mb-4 block group">
-        <div className="flex flex-col items-center text-center py-2">
-          <span className="font-bold font-headline text-2xl text-primary group-hover:text-accent transition-colors">
-            {portfolioConfig.name}
+    <aside
+      aria-label="Primary sidebar navigation"
+      className="fixed left-0 top-0 z-40 hidden h-screen w-56 flex-col border-r border-sidebar-border bg-sidebar p-5 md:flex"
+    >
+      {/* Brand Header */}
+      <div className="border-b border-sidebar-border pb-4">
+        <Link
+          href="/#hero"
+          onClick={(e) => handleAnchorClick('hero', e)}
+          className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+        >
+          <span className="block whitespace-nowrap font-headline text-lg font-bold text-primary transition-colors group-hover:text-foreground">
+            {personalConfig.name}
           </span>
-        </div>
-      </Link>
-      <nav className="flex flex-col space-y-1 flex-grow justify-center">
-        {navItems.map((item) => (
-          <a
-            key={item.name}
-            href={item.href}
-            onClick={(e) => {
-              handleLinkClick(item.id, e);
-            }}
-            className={cn(
-              "group flex items-center space-x-3 rounded-md px-3 py-2 text-sm font-medium text-foreground/70 hover:text-primary transition-all duration-200 ease-out",
-              activeSection === item.id && "text-primary font-semibold"
-            )}
-          >
-            <span className={cn(
-                "block h-px bg-current transition-all duration-300 ease-out",
-                activeSection === item.id ? "w-10 bg-primary" : "w-6 bg-foreground/40 group-hover:w-10 group-hover:bg-primary"
-            )}></span>
-            <span>{item.name}</span>
-          </a>
-        ))}
+          <span className="mt-0.5 block whitespace-nowrap font-mono text-[11px] text-muted-foreground">
+            Software Engineer
+          </span>
+        </Link>
+      </div>
+
+      {/* Section Links */}
+      <nav className="my-6 flex flex-1 flex-col justify-center space-y-1" aria-label="Page sections">
+        {mainNavItems.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <Link
+              key={item.id}
+              href={item.href}
+              onClick={(e) => handleAnchorClick(item.id, e)}
+              aria-current={isActive ? 'location' : undefined}
+              className={cn(
+                'group flex items-center gap-3 rounded-md px-2.5 py-2 text-sm transition-colors duration-150',
+                isActive
+                  ? 'bg-sidebar-accent font-medium text-primary'
+                  : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground'
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'h-px flex-shrink-0 transition-all duration-200',
+                  isActive ? 'w-6 bg-primary' : 'w-4 bg-border group-hover:w-6 group-hover:bg-primary'
+                )}
+              />
+              <span className="whitespace-nowrap">{item.name}</span>
+            </Link>
+          );
+        })}
       </nav>
-      <div className="mt-auto flex flex-col gap-4">
+
+      {/* Footer Meta & Controls */}
+      <div className="mt-auto space-y-3 border-t border-sidebar-border pt-4">
+        <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+          <MapPin className="h-3.5 w-3.5 flex-shrink-0 text-primary" aria-hidden="true" />
+          <span className="truncate">{personalConfig.location.shortLabel}</span>
+        </div>
+
         <ThemeSwitcher />
+
+        <div className="flex items-center justify-between pt-1">
+          <a
+            href={personalConfig.contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-card hover:text-primary"
+          >
+            <Github className="h-4 w-4" />
+          </a>
+          <a
+            href={personalConfig.contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-card hover:text-primary"
+          >
+            <Linkedin className="h-4 w-4" />
+          </a>
+          <a
+            href={`mailto:${personalConfig.contact.email}`}
+            aria-label="Send email to Simit Modi"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-card hover:text-primary"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </aside>
   );
