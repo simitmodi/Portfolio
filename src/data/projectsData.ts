@@ -139,7 +139,7 @@ export const projectsData: Project[] = [
     shortDescription:
       'A banking appointment platform that helps customers schedule branch visits and verify required documents before arriving, featuring separate customer and bank staff dashboards, role-based access rules, and AI assistance.',
     fullDescription:
-      'Stride evolved from an earlier static HTML portal (Bank-Link Integrated Services) into a full TypeScript, Next.js 15, and Firebase web application. As Project Lead and Product Architect, I worked alongside teammates Hardi Patel and Ankit Nandoliya to build dual customer/bank workflows, Firestore role-based security rules, appointment approval queues, and a Genkit-powered document checklist assistant. Stride won 2nd Prize across the entire institute at SAL Institute of Technology and Engineering Research.',
+      'Stride evolved from an earlier static HTML portal (Bank-Link Integrated Services) into a full TypeScript, Next.js 15, and Firebase web application. As Project Lead and Product Architect, I collaborated with a 6-member student team (including Hardi Patel and Ankit Nandoliya) to build dual customer/bank workflows, Firestore role-based security rules, appointment approval queues, and a Genkit-powered document checklist assistant. Stride won 2nd Prize across the entire institute at SAL Institute of Technology and Engineering Research.',
     category: 'Backend Engineering',
     secondaryCategories: ['Artificial Intelligence', 'Cybersecurity', 'Web Applications'],
     classification: 'Featured',
@@ -227,15 +227,15 @@ export const projectsData: Project[] = [
       'Previously linked custom domain (gostride.online) was unreachable during audit, so live demo link is withheld.',
     ],
     learnings: [
-      'Leading a 3-person student team (Simit Modi, Hardi Patel, Ankit Nandoliya) across architecture, UI, and Firebase rules.',
+      'Leading a 6-member student team across system architecture, UI implementation, and Firebase security rules.',
       'Designing least-privilege Firestore security rules for multi-role applications.',
     ],
     futureImprovements: [
       'Atomic Firestore transactions for high-concurrency slot locking.',
       'Automated branch queue SMS/email confirmation templates.',
     ],
-    role: 'Project Lead & Product Architect (with Hardi Patel & Ankit Nandoliya)',
-    team: '3-Member Team (SAL Institute)',
+    role: 'Project Lead & Product Architect',
+    team: '6-Member Team (SAL Institute)',
     year: 2026,
     status: 'Prototype',
     lastUpdated: '2026-04-25',
